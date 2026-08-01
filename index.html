@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papa ❤️</title>
+<style>
+  :root{
+    --warm-1: #fff8f2;
+    --warm-2: #fef1e6;
+    --warm-3: #ffe9da;
+    --text-main: #4a3b34;
+    --text-soft: #8a7568;
+    --accent: #d98b6f;
+    --accent-soft: #f3c9b4;
+    --card-shadow: 0 10px 40px rgba(180, 120, 90, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--warm-1) 0%, var(--warm-2) 50%, var(--warm-3) 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 24px;
+  }
+
+  /* Floating background hearts & sparkles */
+  .bg-decor {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floaty {
+    position: absolute;
+    bottom: -10%;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    color: var(--accent-soft);
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+      opacity: 0;
+    }
+    10% { opacity: 0.7; }
+    50% { transform: translateY(-50vh) translateX(10px) rotate(15deg) scale(1); }
+    90% { opacity: 0.5; }
+    100% {
+      transform: translateY(-105vh) translateX(-10px) rotate(-10deg) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 26px;
+    box-shadow: var(--card-shadow);
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    animation: cardIn 0.7s ease;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hidden { display: none; }
+
+  h1.title {
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 0 0 22px 0;
+    color: var(--text-main);
+  }
+
+  p.body-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-soft);
+    margin: 0 0 26px 0;
+    font-weight: 400;
+    white-space: pre-line;
+  }
+
+  .question {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin: 18px 0 28px 0;
+    letter-spacing: 0.3px;
+  }
+
+  button {
+    font-family: inherit;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 13px 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #e3a482);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(217, 139, 111, 0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(217, 139, 111, 0.45);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-soft);
+    border: 1.5px solid var(--accent-soft);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(243, 201, 180, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .choice-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    position: relative;
+  }
+
+  #noBtn {
+    position: relative;
+    transition: transform 0.18s ease-out, left 0.18s ease-out, top 0.18s ease-out;
+  }
+
+  .small-note {
+    margin-top: 34px;
+    font-size: 0.7rem;
+    color: #c0ac9f;
+    letter-spacing: 0.3px;
+  }
+
+  .signature {
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 22px 0 8px 0;
+  }
+
+  .final-love {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-top: 26px;
+  }
+
+  .celebrate-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  @media (max-width: 420px) {
+    .card { padding: 32px 22px; border-radius: 20px; }
+    h1.title { font-size: 1.4rem; }
+    p.body-text { font-size: 0.95rem; }
+    .question { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor" id="bgDecor"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+
+  <!-- SCREEN 1 -->
+  <div class="card" id="screen1">
+    <h1 class="title">Papa ❤️</h1>
+    <p class="body-text">I know you are upset with me.
+Before making any decision...
+can you give me just 2 minutes?
+
+This isn't about a phone.
+It's about something I have wanted to say for a long time.</p>
+    <button class="btn-primary" onclick="goTo('screen2')">Read my heart</button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="card hidden" id="screen2">
+    <p class="body-text">Whatever your decision is,
+I will always respect it.
+
+But before you return this gift...
+I want to ask you one thing.</p>
+    <div class="question">Will you accept this gift? 🥹</div>
+    <div class="choice-row">
+      <button class="btn-primary" onclick="sayYes()">❤️ Yes</button>
+      <button class="btn-secondary" id="noBtn" onclick="sayNo()">🙈 No</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: are you sure -->
+  <div class="card hidden" id="screen3">
+    <p class="body-text">Are you really sure, Dad? 🥹
+
+I bought this with love...
+not because you needed a phone,
+but because you deserve one.</p>
+    <div class="choice-row">
+      <button class="btn-secondary" id="stillNoBtn" onclick="handleStillNo()">Still No</button>
+      <button class="btn-primary" onclick="goTo('screen2')">Let me think again ❤️</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: after 4 dodges -->
+  <div class="card hidden" id="screen4">
+    <p class="body-text">I'll still love you.
+But this phone will always remain yours in my heart. ❤️</p>
+    <button class="btn-primary" onclick="goTo('screen2')">One last chance 😊</button>
+  </div>
+
+  <!-- SCREEN 5: YES / celebration -->
+  <div class="card hidden" id="screen5">
+    <div class="celebrate-title">Hurrrrrrayyyyy!! 🎉🥹❤️<br>Mission Successful.</div>
+    <p class="body-text">Officially,
+Mr. Udaysingh Bisen
+has accepted his son's first gift. ❤️</p>
+    <p class="body-text">This isn't just an iPhone.
+
+It's years of love,
+gratitude,
+respect,
+and one small "Thank You"
+wrapped inside a box.</p>
+    <div class="final-love">I love you, Papa.</div>
+  </div>
+
+  <p class="small-note" id="footerNote">Made with love by your son.</p>
+
+</div>
+
+<script>
+  // ---------- Screen navigation ----------
+  function goTo(id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  // ---------- YES flow ----------
+  function sayYes() {
+    goTo('screen5');
+    launchConfetti();
+  }
+
+  // ---------- NO flow ----------
+  function sayNo() {
+    goTo('screen3');
+  }
+
+  let dodgeCount = 0;
+  const MAX_DODGES = 4;
+
+  function handleStillNo() {
+    const btn = document.getElementById('stillNoBtn');
+    if (dodgeCount < MAX_DODGES) {
+      dodgeCount++;
+      dodgeButton(btn);
+    } else {
+      dodgeCount = 0;
+      btn.style.position = '';
+      btn.style.left = '';
+      btn.style.top = '';
+      goTo('screen4');
+    }
+  }
+
+  function dodgeButton(btn) {
+    // Move the button to a random nearby-ish spot within the viewport
+    const card = btn.closest('.card');
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+
+    const maxX = Math.max(0, cardRect.width - btnRect.width - 10);
+    const maxY = Math.max(0, cardRect.height - btnRect.height - 10);
+
+    const randX = Math.random() * maxX;
+    const randY = Math.random() * maxY;
+
+    btn.style.position = 'absolute';
+    btn.style.left = randX + 'px';
+    btn.style.top = randY + 'px';
+
+    if (getComputedStyle(card).position === 'static') {
+      card.style.position = 'relative';
+    }
+  }
+
+  // Also dodge on hover for a playful "escaping" feel, up to the same limit
+  document.addEventListener('DOMContentLoaded', () => {
+    const stillNoBtn = document.getElementById('stillNoBtn');
+    stillNoBtn.addEventListener('mouseenter', () => {
+      if (dodgeCount < MAX_DODGES) {
+        dodgeButton(stillNoBtn);
+      }
+    });
+  });
+
+  // ---------- Floating background hearts/sparkles ----------
+  function createFloaties() {
+    const container = document.getElementById('bgDecor');
+    const symbols = ['❤️', '✨', '💛', '🤍', '✦'];
+    const count = 16;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'floaty';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      const size = 12 + Math.random() * 16;
+      el.style.fontSize = size + 'px';
+      el.style.left = Math.random() * 100 + '%';
+      const duration = 10 + Math.random() * 12;
+      el.style.animationDuration = duration + 's';
+      el.style.animationDelay = (Math.random() * duration) + 's';
+      container.appendChild(el);
+    }
+  }
+  createFloaties();
+
+  // ---------- Confetti ----------
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#d98b6f', '#f3c9b4', '#ffd6a5', '#ffe9da', '#e3a482', '#fff1e0'];
+    const pieces = [];
+    const pieceCount = 120;
+
+    for (let i = 0; i < pieceCount; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.5,
+        w: 6 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: 2 + Math.random() * 3,
+        drift: (Math.random() - 0.5) * 2,
+        rotation: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 8
+      });
+    }
+
+    let frame = 0;
+    const maxFrames = 260;
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.y += p.speed;
+        p.x += p.drift;
+        p.rotation += p.rotSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      frame++;
+      if (frame < maxFrames) {
+        requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    draw();
+  }
+
+  window.addEventListener('resize', () => {
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
